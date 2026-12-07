@@ -6,6 +6,9 @@ import egwReader from "../assets/work/egw-reader.webp";
 import egwSearch from "../assets/work/egw-search.webp";
 import enhancerPhotos from "../assets/work/enhancer-photos.webp";
 import enhancerVideos from "../assets/work/enhancer-videos.webp";
+import egwLogo from "../assets/logos/egw.webp";
+import enhancerLogo from "../assets/logos/enhancer.webp";
+import shalomlyLogo from "../assets/logos/shalomly.webp";
 import shalomlyBible from "../assets/work/shalomly-bible.webp";
 import shalomlyEvents from "../assets/work/shalomly-events.webp";
 import shalomlyHome from "../assets/work/shalomly-home.webp";
@@ -35,6 +38,8 @@ export type Detail = string | { title: string; text: string };
 
 export type Project = {
   name: string;
+  /** App icon shown beside the name, as on an app store. */
+  logo?: ImageMetadata;
   platforms: string;
   summary: string;
   role?: string;
@@ -47,6 +52,7 @@ export type Project = {
 export const featured: Project[] = [
   {
     name: "EGW Writings",
+    logo: egwLogo,
     platforms: "iOS, Android, web, macOS, Windows, Linux, TV, wearables",
     summary:
       "A large reading and listening app for a library of books, built from one Flutter codebase for every screen size from a watch to a desktop.",
@@ -95,6 +101,7 @@ export const featured: Project[] = [
   },
   {
     name: "Shalomly",
+    logo: shalomlyLogo,
     platforms: "iOS, Android, web, FastAPI. Piloting with SBC Church",
     summary:
       "A white-label platform for churches: one Flutter codebase that each church ships as its own branded app, all served by one multi-tenant API.",
@@ -126,6 +133,10 @@ export const featured: Project[] = [
       },
     ],
     stack: ["Flutter", "BLoC", "Drift", "FastAPI", "MongoDB", "Firebase"],
+    link: {
+      label: "Open the live web app",
+      href: "https://shalomly-web.onrender.com/",
+    },
     shots: [
       {
         src: shalomlyHome,
@@ -167,6 +178,7 @@ export const featured: Project[] = [
   },
   {
     name: "Video & Photo Enhancer",
+    logo: enhancerLogo,
     platforms: "macOS, open source",
     summary:
       "A free Mac app that cleans up, compresses and converts videos and photos, and cuts the background out of photos and logos. It works entirely offline, so nothing is uploaded.",

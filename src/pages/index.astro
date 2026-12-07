@@ -67,7 +67,12 @@ const year = new Date().getFullYear();
           <article class="project">
             <header class="project-head">
               <span class="index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{p.name}</h3>
+              <div class="project-title">
+                {p.logo && (
+                  <Image class="app-icon" src={p.logo} alt="" widths={[64, 128]} sizes="52px" loading="lazy" />
+                )}
+                <h3>{p.name}</h3>
+              </div>
               <p class="meta">{p.platforms}</p>
               <p class="summary">{p.summary}</p>
               {p.role && (

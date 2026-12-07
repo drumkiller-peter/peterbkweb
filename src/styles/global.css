@@ -552,6 +552,21 @@ a {
   text-wrap: balance;
 }
 
+/* App icon beside the project name, rounded like a store icon */
+.project-title {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.app-icon {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 23%;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
 .project-body {
   display: grid;
   gap: var(--s2);
