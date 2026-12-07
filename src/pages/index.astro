@@ -69,26 +69,52 @@ const year = new Date().getFullYear();
               <span class="index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <h3>{p.name}</h3>
               <p class="meta">{p.platforms}</p>
+              <p class="summary">{p.summary}</p>
+              {p.role && (
+                <p class="role"><span class="role-label">My part</span>{p.role}</p>
+              )}
             </header>
             <div class="project-body">
-              <p>{p.summary}</p>
               <ul class="ticks">
-                {p.details.map((d) => <li>{d}</li>)}
+                {p.details.map((d) =>
+                  typeof d === 'string' ? (
+                    <li>{d}</li>
+                  ) : (
+                    <li class="highlight"><strong>{d.title}.</strong> {d.text}</li>
+                  )
+                )}
               </ul>
               <p class="stack"><span class="visually-hidden">Built with: </span>{p.stack.join(' / ')}</p>
               {p.link && (
                 <p><a class="text-link" href={p.link.href} rel="noopener">{p.link.label}<span aria-hidden="true"> ↗</span></a></p>
               )}
             </div>
-            {p.shots && (
-              <ul class="shots" aria-label={`${p.name} screenshots`}>
-                {p.shots.map((s) => (
-                  <li>
-                    <Image src={s.src} alt={s.alt} widths={[320, 640]} sizes="(min-width: 900px) 240px, 45vw" loading="lazy" />
-                  </li>
-                ))}
-              </ul>
-            )}
+            {p.shots && (() => {
+              // Phone shots are portrait and sit four across; desktop and web shots are
+              // landscape and sit two across. A project with both gets one row of each.
+              const tall = p.shots.filter((s) => s.src.width <= s.src.height);
+              const wide = p.shots.filter((s) => s.src.width > s.src.height);
+              const both = tall.length > 0 && wide.length > 0;
+              const rows = [
+                { shots: tall, wide: false, label: both ? `${p.name} mobile screenshots` : `${p.name} screenshots` },
+                { shots: wide, wide: true, label: both ? `${p.name} web screenshots` : `${p.name} screenshots` },
+              ].filter((r) => r.shots.length > 0);
+              return rows.map((r) => (
+                <ul class:list={['shots', { 'shots-wide': r.wide }]} aria-label={r.label}>
+                  {r.shots.map((s) => (
+                    <li>
+                      <Image
+                        src={s.src}
+                        alt={s.alt}
+                        widths={r.wide ? [640, 1280] : [320, 640]}
+                        sizes={r.wide ? '(min-width: 900px) 500px, 88vw' : '(min-width: 900px) 240px, 45vw'}
+                        loading="lazy"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              ));
+            })()}
           </article>
         ))}
 

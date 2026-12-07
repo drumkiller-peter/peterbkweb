@@ -555,16 +555,45 @@ a {
 .project-body {
   display: grid;
   gap: var(--s2);
+  align-content: start;
 }
 
-.project-body>p:first-child {
+/* The summary sits under the name, so the left column carries text instead of empty space */
+.project-head .summary {
+  margin-top: var(--s2);
   font-size: var(--step-1);
   line-height: 1.5;
   max-width: var(--measure);
+  text-wrap: pretty;
 }
 
 .project-body .ticks {
   color: var(--muted);
+}
+
+/* "My part": what this person did on the project, set off by an accent rule */
+.project-head .role {
+  margin-top: var(--s2);
+  padding-left: var(--s2);
+  border-left: 2px solid var(--accent);
+  max-width: var(--measure);
+  line-height: 1.55;
+}
+
+.role-label {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Titled highlights: the title in ink so a skimming eye catches it */
+.ticks .highlight strong {
+  font-weight: 600;
+  color: var(--ink);
 }
 
 /* Screenshot strip: four across on desktop, swipeable on phones */
@@ -588,6 +617,21 @@ a {
   .shots {
     grid-auto-columns: calc((100% - 3 * var(--shot-gap)) / 4);
   }
+}
+
+/* Landscape desktop screenshots: one per swipe on phones, two across on desktop */
+.shots-wide {
+  grid-auto-columns: 88%;
+}
+
+@media (min-width: 720px) {
+  .shots-wide {
+    grid-auto-columns: calc((100% - var(--shot-gap)) / 2);
+  }
+}
+
+.shots.shots-wide li {
+  border-radius: 10px;
 }
 
 .shots li {

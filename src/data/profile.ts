@@ -4,7 +4,14 @@ import egwAudiobooks from "../assets/work/egw-audiobooks.webp";
 import egwInspiration from "../assets/work/egw-inspiration.webp";
 import egwReader from "../assets/work/egw-reader.webp";
 import egwSearch from "../assets/work/egw-search.webp";
-import sbcChurch from "../assets/work/sbc-church.webp";
+import enhancerPhotos from "../assets/work/enhancer-photos.webp";
+import enhancerVideos from "../assets/work/enhancer-videos.webp";
+import shalomlyBible from "../assets/work/shalomly-bible.webp";
+import shalomlyEvents from "../assets/work/shalomly-events.webp";
+import shalomlyHome from "../assets/work/shalomly-home.webp";
+import shalomlyTheme from "../assets/work/shalomly-theme.webp";
+import shalomlyWebBible from "../assets/work/shalomly-web-bible.webp";
+import shalomlyWebOverview from "../assets/work/shalomly-web-overview.webp";
 
 export const profile = {
   name: "Peter BK",
@@ -23,11 +30,15 @@ export const profile = {
 export type Shot = { src: ImageMetadata; alt: string };
 export type Link = { label: string; href: string };
 
+// A detail is a plain line, or a highlight with a short title a visitor can scan.
+export type Detail = string | { title: string; text: string };
+
 export type Project = {
   name: string;
   platforms: string;
   summary: string;
-  details: string[];
+  role?: string;
+  details: Detail[];
   stack: string[];
   link?: Link;
   shots?: Shot[];
@@ -36,16 +47,29 @@ export type Project = {
 export const featured: Project[] = [
   {
     name: "EGW Writings",
-    platforms: "iOS, Android, web, macOS, Windows, Linux, wearables",
+    platforms: "iOS, Android, web, macOS, Windows, Linux, TV, wearables",
     summary:
       "A large reading and listening app for a library of books, built from one Flutter codebase for every screen size from a watch to a desktop.",
+    role: "Lead developer on the Bible, search and performance. One of the app’s two main contributors, with more than 2,500 commits since 2023.",
     details: [
-      "Offline reading with sync back to the server when a connection returns",
-      "Reading history tracked across devices",
-      "Audio player with its own state, kept in step with the text",
-      "Adaptive layouts for phone, tablet, desktop and wearable",
+      {
+        title: "Split-screen Bible",
+        text: "Bible versions and commentaries open side by side in panes you can drag to reorder, on phones, tablets, foldables, the web and desktop.",
+      },
+      {
+        title: "The whole Bible feature",
+        text: "Built from its first screen: versions, commentaries beside the text, cross-references, reading appearance, versions that download for offline use, and the last verse read synced across devices.",
+      },
+      {
+        title: "AI and keyword search",
+        text: "AI answers with a written summary and numbered sources, keyword search across all books, Ellen White’s writings or the Bible, Bible references shown in every version and commentary, and search history synced across devices.",
+      },
+      {
+        title: "Performance",
+        text: "A local Drift cache so screens open from the device instead of waiting on the network, book imports moved off the UI thread into isolates, commentaries preloaded in the background, and lazy-loaded lists.",
+      },
     ],
-    stack: ["Flutter", "BLoC", "Drift", "REST"],
+    stack: ["Flutter", "BLoC", "Drift", "GraphQL", "Isolates"],
     link: {
       label: "EGW3 on the App Store",
       href: "https://apps.apple.com/np/app/egw3/id6450880835",
@@ -70,19 +94,62 @@ export const featured: Project[] = [
     ],
   },
   {
-    name: "Noah Ark Solutions backend",
-    platforms: "Python service",
+    name: "Shalomly",
+    platforms: "iOS, Android, web, FastAPI. Piloting with SBC Church",
     summary:
-      "A multi-tenant SaaS backend for church management apps. One deployment serves many churches, each with its own configuration.",
+      "A white-label platform for churches: one Flutter codebase that each church ships as its own branded app, all served by one multi-tenant API.",
+    role: "Built alone, end to end: the product, the design, the Flutter app for phones and the web, and the FastAPI backend.",
     details: [
-      "Tenant-aware data model and configuration per church",
-      "Single API that powers several branded client apps",
+      {
+        title: "White-label by design",
+        text: "A build script turns one codebase into each church’s own app, with its name, icon, colours and store identity. A theme editor lets a church restyle its app without a new release.",
+      },
+      {
+        title: "Multi-tenant API",
+        text: "FastAPI and MongoDB, with every record scoped to its church, and seven roles with rules for who may grant which.",
+      },
+      {
+        title: "Church Workspace",
+        text: "An admin dashboard on phone and web for members, events, prayer requests and giving, with monthly trends and giving books by Bikram Sambat month or fiscal year.",
+      },
+      {
+        title: "Made for Nepali churches",
+        text: "English and Nepali throughout, the Bikram Sambat calendar, giving statements as Devanagari PDFs, and a hymnbook converted from old Preeti-font PDFs to Unicode.",
+      },
+      {
+        title: "Member app",
+        text: "Bible with parallel versions, cross-references and highlights synced across devices, plus songbook, events, prayer, sermons and push notifications.",
+      },
+      {
+        title: "Built to last",
+        text: "More than 1,000 backend tests, every architecture decision written down as an ADR, and GitHub Actions builds for testers.",
+      },
     ],
-    stack: ["FastAPI", "MongoDB", "Python"],
+    stack: ["Flutter", "BLoC", "Drift", "FastAPI", "MongoDB", "Firebase"],
     shots: [
       {
-        src: sbcChurch,
-        alt: "SBC Church app home screen with weekly worship, a week calendar and the day’s scripture",
+        src: shalomlyHome,
+        alt: "SBC Church home screen with this week’s worship, quick links to sermons and groups, and today’s scripture",
+      },
+      {
+        src: shalomlyBible,
+        alt: "Bible reader showing John 9 in an English and a Nepali version, one above the other",
+      },
+      {
+        src: shalomlyEvents,
+        alt: "Church calendar for the Bikram Sambat month of Mangsir 2083 with Gregorian dates, filters and an upcoming event",
+      },
+      {
+        src: shalomlyTheme,
+        alt: "Theme editor where a church picks its colours and logos, with a live preview of its home screen",
+      },
+      {
+        src: shalomlyWebOverview,
+        alt: "Church Workspace overview on the web: active members, upcoming worship, money given, church balance trend and balance by fund",
+      },
+      {
+        src: shalomlyWebBible,
+        alt: "Web Bible reader with Luke 3 in Nepali and English side by side and a cross-references panel",
       },
     ],
   },
@@ -97,6 +164,33 @@ export const featured: Project[] = [
       "SOS alerts, chat and distribution records in the field app",
     ],
     stack: ["Flutter", "Google Maps", "WebSockets", "SQLite"],
+  },
+  {
+    name: "Video & Photo Enhancer",
+    platforms: "macOS, open source",
+    summary:
+      "A free Mac app that cleans up, compresses and converts videos and photos, and cuts the background out of photos and logos. It works entirely offline, so nothing is uploaded.",
+    details: [
+      "Before and after preview with trim, crop, speed and a logo watermark, plus one-click presets for WhatsApp, Reels, YouTube and email",
+      "Compresses to a target size, such as under 20 MB, and exports several files in a queue",
+      "Background removal and portrait blur on the device with Apple’s Vision framework",
+      "A Python engine driving ffmpeg, a web interface, and a native Swift app around them",
+    ],
+    stack: ["Python", "ffmpeg", "Swift", "JavaScript"],
+    link: {
+      label: "Source on GitHub",
+      href: "https://github.com/drumkiller-peter/video_photo_enhancer",
+    },
+    shots: [
+      {
+        src: enhancerVideos,
+        alt: "Videos tab comparing a video before and after enhancement, with a trim bar and one-click presets",
+      },
+      {
+        src: enhancerPhotos,
+        alt: "Photos tab removing the white background from a church logo, shown on a see-through checkerboard",
+      },
+    ],
   },
 ];
 
