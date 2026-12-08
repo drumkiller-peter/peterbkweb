@@ -4,10 +4,7 @@ import egwAudiobooks from "../assets/work/egw-audiobooks.webp";
 import egwInspiration from "../assets/work/egw-inspiration.webp";
 import egwReader from "../assets/work/egw-reader.webp";
 import egwSearch from "../assets/work/egw-search.webp";
-import enhancerPhotos from "../assets/work/enhancer-photos.webp";
-import enhancerVideos from "../assets/work/enhancer-videos.webp";
 import egwLogo from "../assets/logos/egw.webp";
-import enhancerLogo from "../assets/logos/enhancer.webp";
 import shalomlyLogo from "../assets/logos/shalomly.webp";
 import shalomlyBible from "../assets/work/shalomly-bible.webp";
 import shalomlyEvents from "../assets/work/shalomly-events.webp";
@@ -175,34 +172,6 @@ export const featured: Project[] = [
       "SOS alerts, chat and distribution records in the field app",
     ],
     stack: ["Flutter", "Google Maps", "WebSockets", "SQLite"],
-  },
-  {
-    name: "Video & Photo Enhancer",
-    logo: enhancerLogo,
-    platforms: "macOS, open source",
-    summary:
-      "A free Mac app that cleans up, compresses and converts videos and photos, and cuts the background out of photos and logos. It works entirely offline, so nothing is uploaded.",
-    details: [
-      "Before and after preview with trim, crop, speed and a logo watermark, plus one-click presets for WhatsApp, Reels, YouTube and email",
-      "Compresses to a target size, such as under 20 MB, and exports several files in a queue",
-      "Background removal and portrait blur on the device with Apple’s Vision framework",
-      "A Python engine driving ffmpeg, a web interface, and a native Swift app around them",
-    ],
-    stack: ["Python", "ffmpeg", "Swift", "JavaScript"],
-    link: {
-      label: "Source on GitHub",
-      href: "https://github.com/drumkiller-peter/video_photo_enhancer",
-    },
-    shots: [
-      {
-        src: enhancerVideos,
-        alt: "Videos tab comparing a video before and after enhancement, with a trim bar and one-click presets",
-      },
-      {
-        src: enhancerPhotos,
-        alt: "Photos tab removing the white background from a church logo, shown on a see-through checkerboard",
-      },
-    ],
   },
 ];
 
